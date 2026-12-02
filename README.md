@@ -111,9 +111,9 @@
 
 ## ⬇️ Download
 
-### Latest Release: v0.0.4
+### Latest Release: v0.0.5
 
-**[μLumen v0.0.4 for Windows](https://github.com/stephenmthomas/lumen/releases/download/v0.0.4/uLumen0.0.4.zip)** (x64)
+**[μLumen v0.0.5 for Windows](https://github.com/stephenmthomas/lumen/releases/download/v0.0.5/uLumen0.0.5.zip)** (x64)
 
 **Installation:**
 1. Extract the ZIP file

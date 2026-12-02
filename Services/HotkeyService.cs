@@ -71,18 +71,22 @@ public class HotkeyService : IDisposable
         return false;
     }
 
-    public void Dispose()
+    public void UnregisterAllHotkeys()
     {
-        if (_disposed)
-            return;
-
-        // Unregister all hotkeys
-        foreach (var id in _hotkeyActions.Keys.ToList())
+        foreach (var id in _hotkeyActions.Keys)
         {
             NativeMethods.UnregisterHotKey(_windowHandle, id);
         }
 
         _hotkeyActions.Clear();
+    }
+
+    public void Dispose()
+    {
+        if (_disposed)
+            return;
+
+        UnregisterAllHotkeys();
         _disposed = true;
         
         GC.SuppressFinalize(this);

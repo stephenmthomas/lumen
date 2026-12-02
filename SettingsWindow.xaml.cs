@@ -65,6 +65,7 @@ public partial class SettingsWindow : Window
         MinimizeOnCloseCheckbox.IsChecked = _settingsService.Settings.MinimizeOnClose;
         ResetOnExitCheckbox.IsChecked = _settingsService.Settings.ResetOnExit;
         AlwaysOnTopCheckbox.IsChecked = _settingsService.Settings.AlwaysOnTop;
+        EnableHotkeysCheckbox.IsChecked = _settingsService.Settings.EnableHotkeys;
 
         this.Topmost = _settingsService.Settings.AlwaysOnTop;
 
@@ -1545,6 +1546,16 @@ public partial class SettingsWindow : Window
     private void MinimizeOnCloseCheckbox_Click(object sender, RoutedEventArgs e)
     {
         _settingsService.Settings.MinimizeOnClose = MinimizeOnCloseCheckbox.IsChecked.Value;
+        _settingsService.Save();
+    }
+
+    private void EnableHotkeysCheckbox_Click(object sender, RoutedEventArgs e)
+    {
+        if (_settingsService == null) return;
+
+        bool enabled = EnableHotkeysCheckbox.IsChecked == true;
+        _settingsService.Settings.EnableHotkeys = enabled;
+        ((App)Application.Current).SetHotkeysEnabled(enabled);
         _settingsService.Save();
     }
 

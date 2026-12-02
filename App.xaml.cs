@@ -82,7 +82,7 @@ public partial class App : Application
 
         // Initialize hotkey service
         _hotkeyService = new HotkeyService(helper.Handle);
-        RegisterHotkeys();
+        SetHotkeysEnabled(_settingsService.Settings.EnableHotkeys);
 
         // Hook up WndProc for hotkey messages AND tray icon messages
         hwndSource.AddHook(WndProc);
@@ -183,6 +183,14 @@ public partial class App : Application
         });
 
         _contextMenu.Show(position);
+    }
+
+    internal void SetHotkeysEnabled(bool enabled)
+    {
+        if (enabled)
+            RegisterHotkeys();
+        else
+            _hotkeyService?.UnregisterAllHotkeys();
     }
 
     private void RegisterHotkeys()
